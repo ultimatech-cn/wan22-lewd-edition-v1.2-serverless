@@ -1,0 +1,40 @@
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+ENV/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+
+# Local secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+
+# ComfyUI / AI assets (keep manifests, ignore actual weights if any appear)
+models/
+output/
+outputs/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+
+# OS / IDE
+.vscode/
+.idea/
