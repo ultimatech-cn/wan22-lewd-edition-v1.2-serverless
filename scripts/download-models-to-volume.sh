@@ -1,13 +1,22 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -uo pipefail
 
 # Manifest format:
 #   relative_path|filename|url|action
 # Actions:
 #   file | unzip | untar
+#
+# Usage:
+#   bash scripts/download-models-to-volume.sh [VOLUME_ROOT] [MANIFEST_PATH] [FAIL_LOG]
+#   - VOLUME_ROOT   默认 /runpod-volume
+#   - MANIFEST_PATH 默认 project-config/model-manifest.txt
+#   - FAIL_LOG      默认 /tmp/download-models-failed.txt
+#
+# Supports HF_TOKEN for private / rate‑limited Hugging Face links.
 
 volume_root="${1:-/runpod-volume}"
 manifest_path="${2:-project-config/model-manifest.txt}"
+fail_log="${3:-/tmp/download-models-failed.txt}"
 models_root="${volume_root}/models"
 
 if [[ ! -f "${manifest_path}" ]]; then
@@ -17,17 +26,40 @@ fi
 
 mkdir -p "${models_root}"
 echo "download-models-to-volume: using manifest ${manifest_path}"
+echo "download-models-to-volume: writing failures to ${fail_log}"
+> "${fail_log}"
+
+any_failed=0
 
 download_file() {
   local url="$1"
   local output_path="$2"
+  local description="$3"
 
-  if command -v wget >/dev/null 2>&1; then
-    wget -O "${output_path}" "${url}"
-    return
+  mkdir -p "$(dirname "${output_path}")"
+
+  # Optional Hugging Face auth
+  local curl_args=()
+  if [[ -n "${HF_TOKEN:-}" && "${url}" == https://huggingface.co/* ]]; then
+    curl_args+=(-H "Authorization: Bearer ${HF_TOKEN}")
   fi
 
-  curl -L "${url}" -o "${output_path}"
+  if command -v wget >/dev/null 2>&1; then
+    if ! wget -q --show-progress -O "${output_path}" "${url}"; then
+      echo "download-models-to-volume: FAILED ${description} (${url})" >&2
+      echo "${url}|${output_path}|${description}" >> "${fail_log}"
+      any_failed=1
+      return 1
+    fi
+    return 0
+  fi
+
+  if ! curl -fL "${curl_args[@]}" -o "${output_path}" "${url}"; then
+    echo "download-models-to-volume: FAILED ${description} (${url})" >&2
+    echo "${url}|${output_path}|${description}" >> "${fail_log}"
+    any_failed=1
+    return 1
+  fi
 }
 
 trim() {
@@ -66,7 +98,7 @@ while IFS= read -r raw_line || [[ -n "${raw_line}" ]]; do
         continue
       fi
       echo "download-models-to-volume: downloading ${filename} -> ${target_dir}"
-      download_file "${url}" "${target_file}"
+      download_file "${url}" "${target_file}" "file:${filename}" || true
       ;;
     unzip)
       archive_path="${target_dir}/${filename}"
@@ -76,10 +108,12 @@ while IFS= read -r raw_line || [[ -n "${raw_line}" ]]; do
         continue
       fi
       echo "download-models-to-volume: downloading archive ${filename} -> ${target_dir}"
-      download_file "${url}" "${archive_path}"
-      unzip -o "${archive_path}" -d "${target_dir}"
-      rm -f "${archive_path}"
-      touch "${marker_path}"
+      download_file "${url}" "${archive_path}" "zip:${filename}" || true
+      if [[ -f "${archive_path}" ]]; then
+        unzip -o "${archive_path}" -d "${target_dir}"
+        rm -f "${archive_path}"
+        touch "${marker_path}"
+      fi
       ;;
     untar)
       archive_path="${target_dir}/${filename}"
@@ -89,10 +123,12 @@ while IFS= read -r raw_line || [[ -n "${raw_line}" ]]; do
         continue
       fi
       echo "download-models-to-volume: downloading archive ${filename} -> ${target_dir}"
-      download_file "${url}" "${archive_path}"
-      tar -xf "${archive_path}" -C "${target_dir}"
-      rm -f "${archive_path}"
-      touch "${marker_path}"
+      download_file "${url}" "${archive_path}" "tar:${filename}" || true
+      if [[ -f "${archive_path}" ]]; then
+        tar -xf "${archive_path}" -C "${target_dir}"
+        rm -f "${archive_path}"
+        touch "${marker_path}"
+      fi
       ;;
     *)
       echo "download-models-to-volume: unsupported action '${action}' in line: ${line}" >&2

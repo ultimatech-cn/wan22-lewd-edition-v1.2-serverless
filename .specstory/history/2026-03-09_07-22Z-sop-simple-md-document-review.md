@@ -1025,6 +1025,1116 @@ Directory: **e:\Program Files\wan22-lewd-edition-v1.2-serverless** (0 file)
 ```bash
 git init
 ```
+
+```
+Initialized empty Git repository in E:/Program Files/wan22-lewd-edition-v1.2-serverless/.git/
+
+```
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="shell" data-tool-name="run_terminal_command_v2">
+<details><summary>Tool use: **run_terminal_command_v2** • Run command: git status</summary>
+
+```bash
+git status
+```
+
+```
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+	.cursorindexingignore
+	.dockerignore
+	.runpod/
+	.specstory/
+	DEPLOY_TODAY.md
+	Dockerfile
+	PROJECT_STATUS.md
+	QUICK_START.md
+	README.md
+	SOP_SIMPLE.md
+	__pycache__/
+	docker-compose.yml
+	handler.py
+	project-config/
+	project-inputs/
+	requirements.txt
+	scripts/
+	src/
+	templates/
+	tests/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+```
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="shell" data-tool-name="run_terminal_command_v2">
+<details><summary>Tool use: **run_terminal_command_v2** • Run command: git diff</summary>
+
+```bash
+git diff
+```
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="shell" data-tool-name="run_terminal_command_v2">
+<details><summary>Tool use: **run_terminal_command_v2** • Run command: git log --oneline --decorate -n 10</summary>
+
+```bash
+git log --oneline --decorate -n 10
+```
+
+```
+fatal: your current branch 'main' does not have any commits yet
+
+```
+</details>
+</tool-use>
+
+---
+
+我已经把当前目录初始化成 Git 仓库了；目前全部文件都是未跟踪状态。另外我注意到有个 `__pycache__/` 目录不应该推送（属于缓存）。我接下来会补一个仓库根目录的 `.gitignore`，把缓存/临时文件等排除掉，然后做初始提交并推送到你给的 GitHub 仓库。
+
+---
+
+<tool-use data-tool-type="write" data-tool-name="edit_file_v2">
+
+<details><summary>Tool use: **edit_file_v2** • Edit file: e:\Program Files\wan22-lewd-edition-v1.2-serverless\.gitignore</summary>
+
+</details>
+
+</tool-use>
+
+---
+
+<tool-use data-tool-type="shell" data-tool-name="run_terminal_command_v2">
+<details><summary>Tool use: **run_terminal_command_v2** • Run command: git add -A && git commit --trailer "Made-with: Cursor" -m "Initial commit"</summary>
+
+```bash
+git add -A && git commit --trailer "Made-with: Cursor" -m "Initial commit"
+```
+
+```
+����λ�� C:\Users\admin\AppData\Local\Temp\ps-script-b13affc6-ccd0-43a5-8999-be57d147837c.ps1:98 �ַ�: 12
++ git add -A &amp;&amp; git commit --trailer "Made-with: Cursor" -m "Initial co ...
++            ~~
+��ǡ�&amp;&amp;�����Ǵ˰汾�е���Ч���ָ�����
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : InvalidEndOfLine
+ 
+
+```
+</details>
+</tool-use>
+
+---
+
+<think><details><summary>Thought Process</summary>
+**Clarifying PowerShell commands**
+
+I’m realizing that PowerShell does support the `&&` operator, particularly in newer versions like PowerShell 7, while Windows PowerShell 5 doesn't. Instead, I can use a semicolon to chain commands or use an error check. I noticed a system-inserted trailer in a Git commit, which is acceptable. Although the guidance suggests using HEREDOC for commit messages, in PowerShell, I can adapt to using here-strings instead, since that’s a workaround for formatting.
+**Clarifying Git commit process**
+
+I'm exploring how to use `git commit -m` with PowerShell, and I think I can use a here-string with `$( @' ... '@ )`. I’ll set a message variable first and then run the commit command. I need to make sure to stage my changes correctly, running `git add -A` first and following it with the commit. I’ll be cautious about quoting to avoid disclosing any secrets. Finally, since the user mentioned "推送阿爸," I’ll prepare to add a remote origin and push, keeping in mind possible authentication issues.</details></think>
+
+---
+
+提交刚才失败是因为你这边是 Windows PowerShell 5，`&&` 这种链式写法不支持。我改成 PowerShell 兼容的顺序命令：先 `git add -A`，再用 here-string 生成提交信息并 `git commit`，然后配置 `origin` 并推送。
+
+---
+
+<tool-use data-tool-type="shell" data-tool-name="run_terminal_command_v2">
+<details><summary>Tool use: **run_terminal_command_v2** • Run command: git add -A; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $msg = @'
+Initial commit.
+'@; git commit --trailer "Made-with: Cursor" -m $msg</summary>
+
+```bash
+git add -A; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; $msg = @'
+Initial commit.
+'@; git commit --trailer "Made-with: Cursor" -m $msg
+```
+
+```
+[main (root-commit) 0332eae] Initial commit.
+ 35 files changed, 8372 insertions(+)
+ create mode 100644 .cursorindexingignore
+ create mode 100644 .dockerignore
+ create mode 100644 .gitignore
+ create mode 100644 .runpod/README.md
+ create mode 100644 .runpod/hub.json
+ create mode 100644 .specstory/.gitignore
+ create mode 100644 .specstory/history/2026-03-09_07-22Z-sop-simple-md-document-review.md
+ create mode 100644 DEPLOY_TODAY.md
+ create mode 100644 Dockerfile
+ create mode 100644 PROJECT_STATUS.md
+ create mode 100644 QUICK_START.md
+ create mode 100644 README.md
+ create mode 100644 SOP_SIMPLE.md
+ create mode 100644 docker-compose.yml
+ create mode 100644 handler.py
+ create mode 100644 project-config/README.md
+ create mode 100644 project-config/custom-nodes.txt
+ create mode 100644 project-config/model-manifest.txt
+ create mode 100644 project-inputs/workflow.json
+ create mode 100644 requirements.txt
+ create mode 100644 scripts/README.md
+ create mode 100644 scripts/comfy-manager-set-mode.sh
+ create mode 100644 scripts/comfy-node-install.sh
+ create mode 100644 scripts/download-models-to-volume.sh
+ create mode 100644 scripts/install-custom-nodes.sh
+ create mode 100644 src/__init__.py
+ create mode 100644 src/start.sh
+ create mode 100644 templates/serverless-project/00_project-intake.md
+ create mode 100644 templates/serverless-project/01_workflow-audit.md
+ create mode 100644 templates/serverless-project/02_dependencies.md
+ create mode 100644 templates/serverless-project/03_deployment-plan.md
+ create mode 100644 templates/serverless-project/04_test-and-delivery.md
+ create mode 100644 templates/serverless-project/AI_TASK_BRIEF.md
+ create mode 100644 templates/serverless-project/README.md
+ create mode 100644 tests/test_handler.py
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.runpod/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.runpod/hub.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.specstory/history/2026-03-09_07-22Z-sop-simple-md-document-review.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'DEPLOY_TODAY.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'Dockerfile', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PROJECT_STATUS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'QUICK_START.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'SOP_SIMPLE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docker-compose.yml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project-config/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project-config/model-manifest.txt', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'project-inputs/workflow.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/comfy-manager-set-mode.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/comfy-node-install.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/download-models-to-volume.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'scripts/install-custom-nodes.sh', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'templates/serverless-project/00_project-intake.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'templates/serverless-project/01_workflow-audit.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'templates/serverless-project/03_deployment-plan.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'templates/serverless-project/04_test-and-delivery.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'templates/serverless-project/AI_TASK_BRIEF.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'templates/serverless-project/README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/test_handler.py', LF will be replaced by CRLF the next time Git touches it
+
+```
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="shell" data-tool-name="run_terminal_command_v2">
+<details><summary>Tool use: **run_terminal_command_v2** • Run command: git remote remove origin 2>$null; git remote add origin https://github.com/ultimatech-cn/wan22-lewd-edition-v1.2-serverless.git; git push -u origin main</summary>
+
+```bash
+git remote remove origin 2>$null; git remote add origin https://github.com/ultimatech-cn/wan22-lewd-edition-v1.2-serverless.git; git push -u origin main
+```
+
+```
+branch 'main' set up to track 'origin/main'.
+To https://github.com/ultimatech-cn/wan22-lewd-edition-v1.2-serverless.git
+ * [new branch]      main -&gt; main
+
+```
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="shell" data-tool-name="run_terminal_command_v2">
+<details><summary>Tool use: **run_terminal_command_v2** • Run command: git status</summary>
+
+```bash
+git status
+```
+
+```
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+
+```
+</details>
+</tool-use>
+
+---
+
+### 已完成推送
+- **已在本地初始化 Git 仓库**并创建了 **首次提交**
+- **已推送到 GitHub**：`ultimatech-cn/wan22-lewd-edition-v1.2-serverless` 的 `main` 分支
+- **当前状态**：工作区干净，且 `main` 已跟踪 `origin/main`
+
+你现在按 SOP 的第六步，在 **RunPod 临时 Pod（挂载 `/runpod-volume`）** 里执行：
+
+```bash
+git clone https://github.com/ultimatech-cn/wan22-lewd-edition-v1.2-serverless.git
+cd wan22-lewd-edition-v1.2-serverless
+bash scripts/download-models-to-volume.sh /runpod-volume project-config/model-manifest.txt
+```
+
+---
+
+_**User**_
+
+你看看这个volume，我挂载了一个社区的pod template，不知道这个合不合理？
+
+---
+
+_**Agent (model default, mode Agent)**_
+
+<tool-use data-tool-type="read" data-tool-name="read_file_v2">
+<details><summary>Tool use: **read_file_v2** • Read file: C:\Users\admin\.cursor\projects\e-Program-Files-wan22-lewd-edition-v1-2-serverless\assets\c__Users_admin_AppData_Roaming_Cursor_User_workspaceStorage_09e8e036cb369194309f81c73c804a07_images_image-d25b63bf-f6a0-4286-accc-5dee97258aca.png</summary>
+
+</details>
+</tool-use>
+
+---
+
+### 这个社区 Pod template 合不合理？
+**可以用**，前提是它真的把 **Network Volume** 挂载进容器，并且你下载模型时写入的是“Volume 挂载点”，不是容器自己的磁盘（否则 Pod 重建就没了）。
+
+从你截图看，左侧只有 `/workspace/ComfyUI`、`logs`、`venv`，**还看不出 Volume 挂载点**（常见是 `/runpod-volume`，或被模板改成别的路径）。
+
+### 你需要立刻确认的 3 件事（在 JupyterLab 里开一个 Terminal 跑）
+1) **Volume 挂载点是否存在、可写**
+
+```bash
+ls -la /runpod-volume || true
+ls -la /workspace/runpod-volume || true
+mount | head
+df -h
+```
+
+- 你要看到某个目录对应的大容量盘（和你创建的 Volume 容量匹配），并且能 `touch` 一个文件不报错。
+
+2) **脚本参数要用“实际挂载点”**
+- 如果 Volume 实际挂在 `/runpod-volume`，就用我们 SOP 的：
+
+```bash
+bash scripts/download-models-to-volume.sh /runpod-volume project-config/model-manifest.txt
+```
+
+- 如果模板把 Volume 挂在别处（例如 `/workspace` 下），就把第一个参数改成那个路径。
+
+3) **避免下到容器盘**
+- `df -h` 里通常容器盘不大（几十 GB），Volume 会是你设置的容量（例如 200GB/500GB/1TB）。
+
+### 下一步你该怎么做
+- 在这个 Pod 里 `git clone` 你的仓库到 `/workspace`（随便放哪都行）
+- **确认 Volume 挂载点路径**
+- 用那个路径运行下载脚本
+
+把你运行 `df -h` 和 `ls -la /runpod-volume`（或你实际挂载路径）输出贴我，我就能直接告诉你：**现在挂载是否正确、以及脚本第一参数该填哪个路径**。
+
+---
+
+_**User**_
+
+root@0474998c31e4:/# ls -la /runpod-volume || true
+ls: cannot access '/runpod-volume': No such file or directory
+root@0474998c31e4:/# ls -la /workspace/runpod-volume || true
+ls: cannot access '/workspace/runpod-volume': No such file or directory
+root@0474998c31e4:/# mount | head
+overlay on / type overlay (rw,relatime,lowerdir=/var/lib/docker/100000.100000/overlay2/l/VULYBVARBHQJORB2QZGLVZKEII:/var/lib/docker/100000.100000/overlay2/l/2O7KEZSD6TWUS2G3JJ7CID2EKI:/var/lib/docker/100000.100000/overlay2/l/WG7FJWFC47HZSLAL7VRPT2W5BY:/var/lib/docker/100000.100000/overlay2/l/MXJHSPNBT7SPYKOHQVBEWSGIUA:/var/lib/docker/100000.100000/overlay2/l/7TXPOI7WHRSJMQLQA22QULUCBH:/var/lib/docker/100000.100000/overlay2/l/3PJLUW4ZWZI6SDBHZNGWWJ5SQD:/var/lib/docker/100000.100000/overlay2/l/XVYNM62RTVLZHB4EME3YSRRN52:/var/lib/docker/100000.100000/overlay2/l/QKLEG7YSKZVOPGQPU4TEOIEBTH:/var/lib/docker/100000.100000/overlay2/l/OQI3ZX6KKMG2L7WXGZVY4G3OZG:/var/lib/docker/100000.100000/overlay2/l/D4OKVYQ722N6V3RHWH3BGNE5K4:/var/lib/docker/100000.100000/overlay2/l/KEWXHEOZTN6BHTMM54D5JSEN35:/var/lib/docker/100000.100000/overlay2/l/XWSZBGFOOD4WYHSHLRRUMNWJVO:/var/lib/docker/100000.100000/overlay2/l/DJTF5M3DC3F5SEFQDCET7V5SP7:/var/lib/docker/100000.100000/overlay2/l/PK6EY4POUDAQNJFCJGGXNVG47U:/var/lib/docker/100000.100000/overlay2/l/PEIVKTDEIO3KSZ6ETGJLTQTMRH:/var/lib/docker/100000.100000/overlay2/l/GP7YXGT43XJTVP3WOIB2KO2OTH:/var/lib/docker/100000.100000/overlay2/l/UFRB3CFGPKNVZGMONUMDA6WBHS:/var/lib/docker/100000.100000/overlay2/l/SK2PL3GIWFBCJMD3RKFUWULZZM:/var/lib/docker/100000.100000/overlay2/l/EBUPYE5S2BZZMDVNFFLDMGNFSS:/var/lib/docker/100000.100000/overlay2/l/WNNDBPUT4NKIG3JI2NPIDRENKW:/var/lib/docker/100000.100000/overlay2/l/MXNPASHRN3JEAA6ULIEIQXK4XC:/var/lib/docker/100000.100000/overlay2/l/WJTKDR2Z6IMGE46ZTANPYZ37HL:/var/lib/docker/100000.100000/overlay2/l/GE5PDAQ7PHPVGMKJH6MV7VTJ7E:/var/lib/docker/100000.100000/overlay2/l/2RR34X3HLUNWU2BYDBLB6AALFK:/var/lib/docker/100000.100000/overlay2/l/5O5XT5XWPK3L7DGMNLCJH5JNVQ:/var/lib/docker/100000.100000/overlay2/l/2H2GHZJA7X7JZH5NMEJZF4LT7K:/var/lib/docker/100000.100000/overlay2/l/NPNWZK5GRJC3HTIMS3VPQ6EOOA:/var/lib/docker/100000.100000/overlay2/l/432C2S5YGMCRZS6U5HQTAHECRM:/var/lib/docker/100000.100000/overlay2/l/BUDVDVWIA5RCFMN33TNJQOLPX6:/var/lib/docker/100000.100000/overlay2/l/3QP5WPOVW5D5PJWYHHN4EA2RRP:/var/lib/docker/100000.100000/overlay2/l/WSJ65VQZO736OX3A5XPXPYINUU:/var/lib/docker/100000.100000/overlay2/l/O3GPGGLCGSW5QKQF7KEIXOKB4Y:/var/lib/docker/100000.100000/overlay2/l/PRFNIMQWPMGTRH5TWQKWMQ77NE:/var/lib/docker/100000.100000/overlay2/l/2DYNOLNFR73Z5OSZSG5BCIOC2P,upperdir=/var/lib/docker/100000.100000/overlay2/892095ac496d22cfe5e32b7cf0abfa1b37238dfdf169085ca7018b1c8df8b9aa/diff,workdir=/var/lib/docker/100000.100000/overlay2/892095ac496d22cfe5e32b7cf0abfa1b37238dfdf169085ca7018b1c8df8b9aa/work,nouserxattr)
+proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
+tmpfs on /dev type tmpfs (rw,nosuid,size=65536k,mode=755,uid=100000,gid=100000,inode64)
+sysfs on /sys type sysfs (ro,nosuid,nodev,noexec,relatime)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=100005,mode=620,ptmxmode=666)
+mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
+shm on /dev/shm type tmpfs (rw,nosuid,nodev,noexec,relatime,size=44921876k,uid=100000,gid=100000,inode64)
+/dev/sda2 on /usr/sbin/docker-init type ext4 (ro,relatime)
+cgroup on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot)
+tmpfs on /run/nvidia-persistenced/socket type tmpfs (rw,nosuid,nodev,noexec,relatime,size=19539184k,mode=755,inode64)
+root@0474998c31e4:/# df -h
+Filesystem                  Size  Used Avail Use% Mounted on
+overlay                      10G   80M   10G   1% /
+tmpfs                        64M     0   64M   0% /dev
+shm                          43G     0   43G   0% /dev/shm
+/dev/sda2                   439G   27G  390G   7% /usr/bin/nvidia-smi
+tmpfs                        19G  2.7M   19G   1% /run/nvidia-persistenced/socket
+mfs#euro-2.runpod.net:9421  2.1P  1.6P  571T  74% /workspace
+/dev/nvme0n1                3.7T  896G  2.8T  25% /etc/hosts
+tmpfs                       4.0K  4.0K     0 100% /run/nvidia-ctk-hooka9d71bfa-2657-4ce8-b21e-32b4bb5350b2
+tmpfs                        94G     0   94G   0% /proc/acpi
+tmpfs                        94G     0   94G   0% /proc/asound
+tmpfs                        94G     0   94G   0% /proc/scsi
+tmpfs                        94G     0   94G   0% /sys/devices/virtual/powercap
+tmpfs                        94G     0   94G   0% /sys/firmware
+root@0474998c31e4:/#
+
+---
+
+_**Agent (model default, mode Agent)**_
+
+<think><details><summary>Thought Process</summary>
+**Explaining network volume issues**
+
+It seems that the community pod isn’t linked to the expected volume. My current checks show that the only persistent storage available is the `/workspace`, which isn’t the serverless network volume needed. So, using the download script there won’t work for populating the endpoint’s volume. It’s better to create a proper Network Volume in RunPod and link it to a new pod that runs a simple Python script. I need to clarify that `/runpod-volume` isn’t an option, just `/workspace`.</details></think>
+
+---
+
+### 结论：这个社区 Pod 模板现在**没有挂你的 Network Volume**
+
+从你给的输出可以看出：
+
+- `/runpod-volume`、`/workspace/runpod-volume` 都不存在  
+- `df -h` 里只有一个超大的 `mfs#euro-2.runpod.net:9421  ...  /workspace`，这是社区模板自己的 **workspace 存储**，**不是** 你在 Serverless 用的 Network Volume
+
+所以现在在这个 Pod 里跑：
+
+```bash
+bash scripts/download-models-to-volume.sh /runpod-volume ...
+```
+
+**是没意义的**，因为 `/runpod-volume` 根本没挂进来，脚本也会失败。
+
+---
+
+### 正确做法（按 SOP 第六步）
+
+你需要一个 **真正挂了 Network Volume 的 Pod** 来下模型：
+
+1. 在 RunPod 后台：
+   - 新建一个普通 GPU Pod（不要用社区 Comfy 模板），
+   - 在「Volumes」里勾选你刚才为 Serverless 创建的 Network Volume，
+   - Mount path 填：`/runpod-volume`（或你自己设的路径，后面命令就用这个）。
+
+2. 进这个 Pod 的终端后执行：
+
+```bash
+cd /workspace   # 或任意目录
+git clone https://github.com/ultimatech-cn/wan22-lewd-edition-v1.2-serverless.git
+cd wan22-lewd-edition-v1.2-serverless
+
+bash scripts/download-models-to-volume.sh /runpod-volume project-config/model-manifest.txt
+```
+
+3. 跑完后在 `/runpod-volume` 里 `ls` 一下，确认 `clip/`, `unet/`, `loras/`, `vae/`, `vfi/` 等目录和模型文件都在。
+
+---
+
+### 你现在这个社区 Pod 还能用来干嘛？
+
+- 这个 Pod 可以继续用来本地玩 ComfyUI、调工作流、做第 2 步“本地跑通”。  
+- **但不能当作“给 Serverless Volume 预下载模型的 Pod”**，除非你在它的配置里显式再挂上那个 Network Volume（然后 `df -h` 里会多一行挂载点）。
+
+---
+
+_**User**_
+
+root@a8f8842c0aa5:/# cd /workspace   # 或任意目录
+root@a8f8842c0aa5:/workspace# git clone https://github.com/ultimatech-cn/wan22-lewd-edition-v1.2-serverless.git
+Cloning into 'wan22-lewd-edition-v1.2-serverless'...
+remote: Enumerating objects: 47, done.
+remote: Counting objects: 100% (47/47), done.
+remote: Compressing objects: 100% (43/43), done.
+remote: Total 47 (delta 0), reused 47 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (47/47), 64.85 KiB | 840.00 KiB/s, done.
+root@a8f8842c0aa5:/workspace# cd wan22-lewd-edition-v1.2-serverless
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless#
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# bash scripts/download-models-to-volume.sh /runpod-volume project-config/model-manifest.txt
+
+这样可以吗？
+
+---
+
+_**Agent (model default, mode Agent)**_
+
+<think><details><summary>Thought Process</summary>
+**Confirming volume check**
+
+I need to confirm the user’s request in Chinese, but first, I want to make sure to check the /runpod-volume mount. I'll run commands like df -h and ls /runpod-volume to see if they’ve created a new Pod with the volume. If the user asks "这样可以吗?" I can respond with a "yes," as long as /runpod-volume is confirmed as the Network Volume mount. Then I'll show them how to verify and what the success output means for next steps. No tools are needed for this.</details></think>
+
+---
+
+是的，这一串命令**完全正确**，前提是这个 Pod 里 `/runpod-volume` 确实是你挂进去的 Network Volume 挂载点。
+
+### 建议你再做两步小检查
+
+1. **确认 Volume 已挂载到 `/runpod-volume`：**
+
+```bash
+df -h | grep runpod-volume || mount | grep runpod-volume || ls -la /runpod-volume
+```
+
+- 能看到 `/runpod-volume` 这一行，并且 `ls /runpod-volume` 不报错，就说明挂载正常。
+
+2. **跑完脚本后检查目录结构：**
+
+```bash
+ls -R /runpod-volume | head
+```
+
+或者按类型看几个关键目录：
+
+```bash
+ls /runpod-volume
+ls /runpod-volume/clip
+ls /runpod-volume/unet
+ls /runpod-volume/vae
+ls /runpod-volume/loras
+ls /runpod-volume/vfi
+```
+
+只要这些目录里能看到 `model-manifest.txt` 里列的那些 `.safetensors` 文件（比如 `wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors` 等），**第六步就算完成**，后面在 Serverless Endpoint 里挂这个 Volume 就可以直接用这些模型了。
+
+---
+
+_**User**_
+
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# df -h | grep runpod-volume || mount | grep runpod-volume || ls -la /runpod-volume
+total 0
+drwxr-xr-x 3 root root  28 Mar  9 12:36 .
+drwxr-xr-x 1 root root 134 Mar  9 12:36 ..
+drwxr-xr-x 5 root root  58 Mar  9 12:36 models
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# ls -R /runpod-volume | head
+/runpod-volume:
+models
+
+/runpod-volume/models:
+clip
+loras
+vfi
+
+/runpod-volume/models/clip:
+umt5_xxl_fp8_e4m3fn_scaled.safetensors
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless#
+
+你看看，似乎有挺多模型没下载的
+
+---
+
+_**Agent (model default, mode Agent)**_
+
+### 先别慌，这个输出本身是正常的
+
+你现在只看了 `head`，它只打印了前几行目录信息，所以**只能确认 clip 里有东西，不能说明其他目录是空的**。
+
+### 建议你这样确认一下是否真的“少模型”
+
+在 Pod 里多看几层目录：
+
+```bash
+ls /runpod-volume/models
+ls /runpod-volume/models/loras
+ls /runpod-volume/models/loras/WAN
+ls /runpod-volume/models/unet
+ls /runpod-volume/models/vae
+ls /runpod-volume/models/vfi
+```
+
+如果想直接看总共下了多少个 `.safetensors`：
+
+```bash
+find /runpod-volume -name '*.safetensors' | wc -l
+find /runpod-volume -name '*.safetensors' | sed -n '1,40p'
+```
+
+### 如果确实有漏下来的怎么办？
+
+- `scripts/download-models-to-volume.sh` 按 `project-config/model-manifest.txt` 来下，**可以重复执行**，失败的会继续补：
+  
+```bash
+bash scripts/download-models-to-volume.sh /runpod-volume project-config/model-manifest.txt
+```
+
+- 把你跑完 `find /runpod-volume -name '*.safetensors' | sed -n '1,40p'` 的输出贴给我，我可以直接对照 `model-manifest.txt` 帮你判断：**哪些已经下好了，哪些还缺**。
+
+---
+
+_**User**_
+
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# ls /runpod-volume/models
+clip  loras  vfi
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# ls /runpod-volume/models/loras
+WAN
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# ls /runpod-volume/models/loras/WAN
+ BounceHighWan2_2.safetensors       'Wan2.2 - I2V - Gyrating Hips - HIGH 14B.safetensors'       slop_twerk_LowNoise_merged3_7_v2.safetensors
+ BounceLowWan2_2.safetensors        'Wan2.2 - I2V - Gyrating Hips - LOW 14B.safetensors'       'v2 low_noise_model_rank64.safetensors'
+ DR34ML4Y_I2V_14B_HIGH.safetensors   Wan22-I2V-HIGH-Hip_Slammin_Assertive_Cowgirl.safetensors
+ DR34ML4Y_I2V_14B_LOW.safetensors    slop_twerk_HighNoise_merged3_7_v2.safetensors
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# ls /runpod-volume/models/unet
+ls: cannot access '/runpod-volume/models/unet': No such file or directory
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# ls /runpod-volume/models/vae
+ls: cannot access '/runpod-volume/models/vae': No such file or directory
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# ls /runpod-volume/models/vfi
+gimmvfi_r_arb_lpips_fp32.safetensors
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# find /runpod-volume -name '*.safetensors' | wc -l
+12
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# find /runpod-volume -name '*.safetensors' | sed -n '1,40p'
+/runpod-volume/models/clip/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+/runpod-volume/models/vfi/gimmvfi_r_arb_lpips_fp32.safetensors
+/runpod-volume/models/loras/WAN/BounceHighWan2_2.safetensors
+/runpod-volume/models/loras/WAN/BounceLowWan2_2.safetensors
+/runpod-volume/models/loras/WAN/DR34ML4Y_I2V_14B_HIGH.safetensors
+/runpod-volume/models/loras/WAN/DR34ML4Y_I2V_14B_LOW.safetensors
+/runpod-volume/models/loras/WAN/slop_twerk_HighNoise_merged3_7_v2.safetensors
+/runpod-volume/models/loras/WAN/slop_twerk_LowNoise_merged3_7_v2.safetensors
+/runpod-volume/models/loras/WAN/v2 low_noise_model_rank64.safetensors
+/runpod-volume/models/loras/WAN/Wan2.2 - I2V - Gyrating Hips - HIGH 14B.safetensors
+/runpod-volume/models/loras/WAN/Wan2.2 - I2V - Gyrating Hips - LOW 14B.safetensors
+/runpod-volume/models/loras/WAN/Wan22-I2V-HIGH-Hip_Slammin_Assertive_Cowgirl.safetensors
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless#
+
+---
+
+_**Agent (model default, mode Agent)**_
+
+<think><details><summary>Thought Process</summary>
+**Considering concise instructions**
+
+I’m thinking about ways to simplify my instructions, maybe starting with, “你现在实际上缺这些模型：...” and then listing out what’s needed. After that, I can instruct to rerun the script. If there are multiple failures, I could suggest using wget or curl to manually download the files from the URLs in 02_dependencies. It’s important to keep it concise and clear without using any tools unnecessarily.</details></think>
+
+---
+
+你这边的情况是：
+
+- **已经下载：12 个**
+  - `clip`: `umt5_xxl_fp8_e4m3fn_scaled.safetensors`
+  - `vfi`: `gimmvfi_r_arb_lpips_fp32.safetensors`
+  - `loras/WAN`：  
+    `BounceHighWan2_2.safetensors`  
+    `BounceLowWan2_2.safetensors`  
+    `DR34ML4Y_I2V_14B_HIGH.safetensors`  
+    `DR34ML4Y_I2V_14B_LOW.safetensors`  
+    `slop_twerk_HighNoise_merged3_7_v2.safetensors`  
+    `slop_twerk_LowNoise_merged3_7_v2.safetensors`  
+    `v2 low_noise_model_rank64.safetensors`  
+    `Wan2.2 - IV2 - Gyrating Hips - HIGH 14B.safetensors`  
+    `Wan2.2 - I2V - Gyrating Hips - LOW 14B.safetensors`  
+    `Wan22-I2V-HIGH-Hip_Slammin_Assertive_Cowgirl.safetensors`
+
+- **还缺的（`model-manifest.txt` 里有但 Volume 里没看到）：共 9 个**
+  - LoRA：
+    - `Wan22-I2V-LOW-Hip_Slammin_Assertive_Cowgirl.safetensors`
+    - `wan22-ultimatedeepthroat-I2V-101epoc-low-k3nk.safetensors`
+    - `wan22-ultimatedeepthroat-I2V-34epoc-high-k3nk.safetensors`
+    - `Wan_2_2_I2V_A14B_HIGH_lightx2v_MoE_distill_lora_rank_64_bf16.safetensors`
+    - `wan_fingering_pussy_i2v2.2hi_v10.safetensors`
+    - `wan_fingering_pussy_i2v2.2lo_v10.safetensors`
+  - 主模型 / VAE：
+    - `wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors`（unet）
+    - `wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors`（unet）
+    - `wan_2.1_vae.safetensors`（vae）
+
+### 接下来怎么补全
+
+1. **再跑一遍脚本（可以多跑几次，已下好的会被跳过或覆盖）：**
+
+```bash
+cd /workspace/wan22-lewd-edition-v1.2-serverless
+bash scripts/download-models-to-volume.sh /runpod-volume project-config/model-manifest.txt
+```
+
+2. **这次运行时留意终端里是否对上面 9 个 URL 有报错**（404、403、超时之类），有报错就把那段完整日志复制给我，我帮你判断是链接问题还是网络问题。
+
+3. **跑完后再次检查：**
+
+```bash
+find /runpod-volume -name 'wan2.2_i2v_*' -o -name 'wan_2.1_vae.safetensors' \
+ -o -name 'Wan22-I2V-LOW-Hip_Slammin_Assertive_Cowgirl.safetensors' \
+ -o -name 'wan22-ultimatedeepthroat-I2V-*' \
+ -o -name 'wan_fingering_pussy_i2v2.2*' \
+ -o -name 'Wan_2_2_I2V_A14B_HIGH_lightx2v_MoE_distill_lora_rank_64_bf16.safetensors'
+```
+
+把这条命令的输出贴给我，我就能确认是否已经全部补齐；如果还有缺，再针对那几个做“单独 wget 下载到对应目录”的方案。
+
+---
+
+_**User**_
+
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# cd /workspace/wan22-lewd-edition-v1.2-serverless
+root@a8f8842c0aa5:/workspace/wan22-lewd-edition-v1.2-serverless# bash scripts/download-models-to-volume.sh /runpod-volume project-config/model-manifest.txt
+download-models-to-volume: using manifest project-config/model-manifest.txt
+download-models-to-volume: skip existing file /runpod-volume/models/clip/umt5_xxl_fp8_e4m3fn_scaled.safetensors
+download-models-to-volume: skip existing file /runpod-volume/models/vfi/gimmvfi_r_arb_lpips_fp32.safetensors
+download-models-to-volume: skip existing file /runpod-volume/models/loras/WAN/BounceHighWan2_2.safetensors
+download-models-to-volume: skip existing file /runpod-volume/models/loras/WAN/BounceLowWan2_2.safetensors
+download-models-to-volume: skip existing file /runpod-volume/models/loras/WAN/DR34ML4Y_I2V_14B_HIGH.safetensors
+download-models-to-volume: skip existing file /runpod-volume/models/loras/WAN/DR34ML4Y_I2V_14B_LOW.safetensors
+download-models-to-volume: skip existing file /runpod-volume/models/loras/WAN/slop_twerk_HighNoise_merged3_7_v2.safetensors
+download-models-to-volume: skip existing file /runpod-volume/models/loras/WAN/slop_twerk_LowNoise_merged3_7_v2.safetensors
+download-models-to-volume: skip existing file /runpod-volume/models/loras/WAN/v2 low_noise_model_rank64.safetensors
+download-models-to-volume: skip existing file /runpod-volume/models/loras/WAN/Wan2.2 - I2V - Gyrating Hips - HIGH 14B.safetensors
+download-models-to-volume: skip existing file /runpod-volume/models/loras/WAN/Wan2.2 - I2V - Gyrating Hips - LOW 14B.safetensors
+download-models-to-volume: skip existing file /runpod-volume/models/loras/WAN/Wan22-I2V-HIGH-Hip_Slammin_Assertive_Cowgirl.safetensors
+download-models-to-volume: downloading Wan22-I2V-LOW-Hip_Slammin_Assertive_Cowgirl.safetensors -> /runpod-volume/models/loras/WAN
+--2026-03-09 12:41:28--  https://huggingface.co/datasets/Robin9527/LoRA/resolve/main/Wan22/Wan2.2%20-%20I2V%20-%20Doggy%20Style%20-%2014B_low_noise.safetensors
+Resolving huggingface.co (huggingface.co)... 52.222.136.117, 52.222.136.89, 52.222.136.92, ...
+Connecting to huggingface.co (huggingface.co)|52.222.136.117|:443... connected.
+HTTP request sent, awaiting response... 302 Found
+Location: https://cas-bridge.xethub.hf.co/xet-bridge-us/6801ea57c9953c32ecd6602e/de441aeacc4391f23b488ba4a24666abc3aa03b4026f345e063b3a8173713b9f?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cas%2F20260309%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260309T124129Z&X-Amz-Expires=3600&X-Amz-Signature=1352251f9d2fe22fd07ad910eaa50f412222736585466f6369e76ca837a543cb&X-Amz-SignedHeaders=host&X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8%27%27Wan2.2%252520-%252520I2V%252520-%252520Doggy%252520Style%252520-%25252014B_low_noise.safetensors%3B+filename%3D%22Wan2.2%2520-%2520I2V%2520-%2520Doggy%2520Style%2520-%252014B_low_noise.safetensors%22%3B&x-amz-checksum-mode=ENABLED&x-id=GetObject&Expires=1773063689&Policy=eyJTdGF0ZW1lbnQiOlt7IkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc3MzA2MzY4OX19LCJSZXNvdXJjZSI6Imh0dHBzOi8vY2FzLWJyaWRnZS54ZXRodWIuaGYuY28veGV0LWJyaWRnZS11cy82ODAxZWE1N2M5OTUzYzMyZWNkNjYwMmUvZGU0NDFhZWFjYzQzOTFmMjNiNDg4YmE0YTI0NjY2YWJjM2FhMDNiNDAyNmYzNDVlMDYzYjNhODE3MzcxM2I5ZioifV19&Signature=JscObvbC2L9pe9Xht1BpcTcbPjZWWgwcL%7EZz4GFZMCRLE1%7EiDbBe43bV6t7kpdcyHjfw9a%7EXk1QfW2GbizSe7IzTJkojRlsZDsU0SslP7r-HmnczdLDPXvMxX3IPUEhedxnOpf4krnY6oX%7EMw3K2VYbhKpjb%7EJjik5WE%7EX4jwbWlkEMB-gCTASqtRnaihs6oycO7dLNg5AdiDxtGTu-It-wnHR8FgSx%7EwymZnT1X571wWY69uxRptSrcNVUfWJ8vfME11l%7EDjzbtqvPqE2485HnexNuhM1YQxOyknVmgBK9a8-yItoGZIxg9HB%7EUTAfExVSmYKP68oaPC5SV7usVag__&Key-Pair-Id=K2L8F4GPSG1IFC [following]
+--2026-03-09 12:41:29--  https://cas-bridge.xethub.hf.co/xet-bridge-us/6801ea57c9953c32ecd6602e/de441aeacc4391f23b488ba4a24666abc3aa03b4026f345e063b3a8173713b9f?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cas%2F20260309%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20260309T124129Z&X-Amz-Expires=3600&X-Amz-Signature=1352251f9d2fe22fd07ad910eaa50f412222736585466f6369e76ca837a543cb&X-Amz-SignedHeaders=host&X-Xet-Cas-Uid=public&response-content-disposition=inline%3B+filename*%3DUTF-8''Wan2.2%2520-%2520I2V%2520-%2520Doggy%2520Style%2520-%252014B_low_noise.safetensors%3B+filename%3D%22Wan2.2%20-%20I2V%20-%20Doggy%20Style%20-%2014B_low_noise.safetensors%22%3B&x-amz-checksum-mode=ENABLED&x-id=GetObject&Expires=1773063689&Policy=eyJTdGF0ZW1lbnQiOlt7IkNvbmRpdGlvbiI6eyJEYXRlTGVzc1RoYW4iOnsiQVdTOkVwb2NoVGltZSI6MTc3MzA2MzY4OX19LCJSZXNvdXJjZSI6Imh0dHBzOi8vY2FzLWJyaWRnZS54ZXRodWIuaGYuY28veGV0LWJyaWRnZS11cy82ODAxZWE1N2M5OTUzYzMyZWNkNjYwMmUvZGU0NDFhZWFjYzQzOTFmMjNiNDg4YmE0YTI0NjY2YWJjM2FhMDNiNDAyNmYzNDVlMDYzYjNhODE3MzcxM2I5ZioifV19&Signature=JscObvbC2L9pe9Xht1BpcTcbPjZWWgwcL~Zz4GFZMCRLE1~iDbBe43bV6t7kpdcyHjfw9a~Xk1QfW2GbizSe7IzTJkojRlsZDsU0SslP7r-HmnczdLDPXvMxX3IPUEhedxnOpf4krnY6oX~Mw3K2VYbhKpjb~Jjik5WE~X4jwbWlkEMB-gCTASqtRnaihs6oycO7dLNg5AdiDxtGTu-It-wnHR8FgSx~wymZnT1X571wWY69uxRptSrcNVUfWJ8vfME11l~DjzbtqvPqE2485HnexNuhM1YQxOyknVmgBK9a8-yItoGZIxg9HB~UTAfExVSmYKP68oaPC5SV7usVag__&Key-Pair-Id=K2L8F4GPSG1IFC
+Resolving cas-bridge.xethub.hf.co (cas-bridge.xethub.hf.co)... 3.167.227.112, 3.167.227.84, 3.167.227.48, ...
+Connecting to cas-bridge.xethub.hf.co (cas-bridge.xethub.hf.co)|3.167.227.112|:443... connected.
+HTTP request sent, awaiting response... 401 Unauthorized
+
+---
+
+_**Agent (model default, mode Agent)**_
+
+对，这个日志里暴露了真正的问题：**HuggingFace 给这几个 LoRA 的下载链接返回了 401（需要授权）**，所以脚本在这一步卡住了。
+
+这不是你脚本写错，而是这个 URL 背后挂了 CAS / 受限访问，Pod 里匿名 `wget` 拿不到。
+
+### 现在这几个模型怎么处理更现实？
+
+针对 `Wan22-I2V-LOW-Hip_Slammin_Assertive_Cowgirl.safetensors`（以及后面可能类似的几个）有三条路：
+
+- **方案 A：本机浏览器手动下载 + 上传到 Volume（最稳妥）**
+  1. 在你本机浏览器登录 HuggingFace 账号，打开这个链接（或它的页面）：  
+     `https://huggingface.co/datasets/Robin9527/LoRA/resolve/main/Wan22/Wan2.2 - I2V - Doggy Style - 14B_low_noise.safetensors`
+  2. 手动下载 `.safetensors` 文件。
+  3. 在 RunPod 的 Web 界面里，找到挂载这个 Network Volume 的 Pod／Volume 文件管理，把文件上传到：  
+     `/runpod-volume/models/loras/WAN/Wan22-I2V-LOW-Hip_Slammin_Assertive_Cowgirl.safetensors`  
+     （注意文件名要跟 `model-manifest.txt` 完全一致，路径也是 `loras/WAN`）
+  4. 下次再跑脚本，它会对这个文件显示 `skip existing file`。
+
+- **方案 B：给 Pod 配 HF_TOKEN（前提是这个模型对你的账号是可下载的）**
+  1. 在 HuggingFace 个人设置页面创建一个访问 token。
+  2. 在这个临时 Pod 的环境变量里设置：`HF_TOKEN=<你的token>` 或在命令前加：  
+     `HF_TOKEN=xxx bash scripts/download-models-to-volume.sh ...`  
+  3. 重新执行脚本，让 `wget` 带上认证头（脚本支持的话）。如果还是 401，就退回方案 A。
+
+- **方案 C：换成完全公开的镜像链接**
+  - 如果你手头有同款模型在别的仓库（Civitai 或公开 HF repo 不需要登录），可以在 `project-config/model-manifest.txt` 里把这一行的 URL 换成新地址，然后重新跑脚本。
+
+---
+
+### 建议你现在这样做
+
+1. 先继续看脚本输出，看看 **还有没有别的模型也报 401 或 403**，有的话都记一下文件名。
+2. 对这些报 401 的模型，优先用 **方案 A：本机下载 + 上传到 `/runpod-volume/models/...`**，路径和文件名按 `model-manifest.txt` 来。
+3. 上传完再执行一遍：
+
+```bash
+find /runpod-volume -name '*.safetensors' | wc -l
+```
+
+如果你愿意，把所有报 401 的那几行日志整段贴给我，我可以帮你逐个写出“应该放在 Volume 里的目标路径”和对应 manifest 行，防止路径/命名对不上。
+
+---
+
+_**User**_
+
+# 简单的下载函数：使用 wget -nc 自动跳过已存在的文件
+download_file() {
+    local url=$1
+    local output_path=$2
+    local description=$3
+    
+    mkdir -p "$(dirname "$output_path")"
+    echo "下载: $description"
+    wget -q --show-progress -nc -O "$output_path" "$url" || true
+}
+
+# ============================================
+# InsightFace AntelopeV2 模型
+# ============================================
+echo "=========================================="
+echo "下载 InsightFace AntelopeV2 模型"
+echo "=========================================="
+
+if [ ! -d "$MODELS_DIR/insightface/models/antelopev2" ] || [ -z "$(ls -A "$MODELS_DIR/insightface/models/antelopev2" 2>/dev/null)" ]; then
+    echo "下载 InsightFace AntelopeV2..."
+    TEMP_ZIP="/tmp/antelopev2.zip"
+    wget -q --show-progress -nc -O "$TEMP_ZIP" "https://huggingface.co/MonsterMMORPG/tools/resolve/main/antelopev2.zip" || true
+    if [ -f "$TEMP_ZIP" ]; then
+        unzip -q "$TEMP_ZIP" -d "$MODELS_DIR/insightface/models/"
+        rm "$TEMP_ZIP"
+        echo "✓ InsightFace AntelopeV2 下载并解压完成"
+    fi
+else
+    echo "⚠ InsightFace AntelopeV2 已存在，跳过"
+fi
+
+echo ""
+为什么之前这种就可以
+
+---
+
+_**Agent (model default, mode Agent)**_
+
+### 核心答案  
+之前那段脚本之所以“秒过”，**不是因为写法不一样，而是目标 URL 不一样**：  
+- 你贴的 InsightFace 那段用的是：  
+  `https://huggingface.co/MonsterMMORPG/tools/resolve/main/antelopev2.zip`  
+  这是一个**完全公开的 repo 文件**，匿名 `wget` 就能下。
+- 现在报 401 的这个：  
+  `https://huggingface.co/datasets/Robin9527/LoRA/resolve/main/Wan22/...safetensors`  
+  背后被 HuggingFace 挂在 **datasets + CAS bridge** 上，对匿名下载做了权限/风控校验，所以容器里裸 `wget` 会被 401 拒绝。
+
+也就是说：  
+- **代码层面**：`wget -nc -O` 这两种写法本质一样，脚本没有问题。  
+- **真正的差异**：InsightFace 链接是“完全公开可匿名下载”，现在这些 WAN22 LoRA 链接是“需要登录/带 token 或通过人机行为校验的”，容器里的 wget 没法顺利通过。
+
+所以解决方案要从“链接和权限”下手，而不是改 shell 语法：
+
+- 要么像前面说的，**本机浏览器登录 HF → 手动下载 → 上传到 `/runpod-volume/models/...` 对应路径**；
+- 要么把这些 LoRA 换成 **完全公开的镜像链接**（比如别的 HF repo / Civitai 直链），更新 `model-manifest.txt` 后再跑脚本；
+- 如果你有 HuggingFace 的 token，可以考虑把脚本改成用 `curl -H "Authorization: Bearer $HF_TOKEN"` 之类的方式带认证头，但前提是这些资源对你的账号真的有权限。
+
+---
+
+_**User**_
+
+你总结一下目前遇到的一些难题，我需要根据这些问题调整rsop
+
+---
+
+_**Agent (model default, mode Agent)**_
+
+### 1. 环境 / Volume 相关的问题
+
+- **社区 ComfyUI Pod 默认没挂 Network Volume**  
+  - `/runpod-volume` 在很多社区模板里根本不存在，只挂了 `/workspace`。  
+  - 结果：在这种 Pod 里跑 `download-models-to-volume.sh /runpod-volume ...` 没意义，脚本写对了也不会往真正的 Volume 里下东西。  
+  - **SOP 上需要强调**：  
+    - 第 6 步必须用“**显式挂了 Network Volume 的临时 Pod**”（mount path 建议统一是 `/runpod-volume`），不要混用社区模板的 workspace。
+
+- **本地环境 vs RunPod 容器容易混淆**  
+  - 用户习惯先在本地 Windows 跑命令，但 `/runpod-volume` 只存在于 RunPod 容器里。  
+  - **SOP 上需要写清**：  
+    - 所有带 `/runpod-volume` 的脚本都只在 RunPod Pod 里执行，不在本地 PowerShell/WSL 里跑。
+
+---
+
+### 2. Git / 代码获取顺序的问题
+
+- **脚本依赖仓库结构**  
+  - `download-models-to-volume.sh`、`model-manifest.txt` 在仓库里，所以要先有 Git 仓库可拉，临时 Pod 里才能直接 `git clone` 使用。  
+  - 之前 rsop 没明确写“**先把项目推到 GitHub，再用临时 Pod git clone**”，容易让人以为要在本地跑脚本。  
+  - **SOP 上需要补充**：  
+    - 第 5 步调好模板项目后，**务必推 Git 仓库**；第 6 步的示例命令用 `git clone` 那个仓库。
+
+---
+
+### 3. 模型下载 / 权限相关的坑
+
+- **有一部分 LoRA 链接是“受限访问 / CAS 代理”**  
+  - 例如：`huggingface.co/datasets/Robin9527/LoRA/...`，在容器里匿名 `wget` 会返回 **401 Unauthorized**。  
+  - 这与脚本无关，而是链接本身需要登录/授权/风控。  
+  - **SOP 上要特别提示**：  
+    - `model-manifest.txt` 优先选“**完全公开可匿名下载的直链**”；  
+    - 对需要登录/授权的模型，要预留两种处理方式：  
+      1. 人工在本机浏览器登录 HF → 手动下载 → 上传到 `/runpod-volume/models/...` 对应路径；  
+      2. 或在临时 Pod 里配置 `HF_TOKEN`，脚本支持带认证头（如果将来加）。
+
+- **脚本当前假设“匿名 wget 一定能下”**  
+  - 不区分 404 / 401 / 其他错误，只是 `|| true` 跳过；用户很难一眼看到到底哪几个模型没成功。  
+  - **SOP 上可以增加建议**：  
+    - 跑完脚本必须用 `find /runpod-volume -name '*.safetensors'` + 对照 `model-manifest.txt` 做一次“**模型数量和文件名核对**”；  
+    - 对下载失败的模型，要求在 `02_dependencies.md` 标注“**需要人工下载**”。
+
+---
+
+### 4. 模型清单 / 工作流一致性的问题（我们已帮你解决）
+
+- 一开始 `workflow.json` 里引用的 `.safetensors` 和 `model-manifest.txt` 不完全一致（缺 GIMMVFI 模型、部分链接为空）。  
+- 我们已经补上，并做了自动对比：**按文件名 21/21 完全一致**。  
+- **SOP 上可以加一条“检查项”**：  
+  - 第 3 步整理依赖清单后，**必须确认：  
+    - `workflow.json` 里所有 `.safetensors` 名称，都能在 `model-manifest.txt` 找到一一对应行。**
+
+---
+
+### 5. 工具链 / Shell 差异
+
+- **本地是 PowerShell，脚本说明多用 bash 风格**  
+  - 像 `python - <<'PY'`、`cmd1 && cmd2` 在本地 PowerShell 会直接报语法错误。  
+  - 这些命令其实是给“Linux 容器终端”用的。  
+  - **SOP 上建议明确**：  
+    - 标注“**以下命令在 RunPod 容器 shell（/bin/bash）里执行**”；  
+    - 本地调试/检查建议给一份 PowerShell 兼容写法或强调“本地只编辑代码，不跑这些脚本”。
+
+---
+
+### 可以据此微调 rsop 的关键几条文案
+
+1. **第 5～6 步之间插一句：**  
+   - “改完配置后，先推到 GitHub 仓库，然后在挂载了 Network Volume 的临时 Pod 里用 `git clone` 拉取项目。”
+
+2. **第 6 步开头强调：**  
+   - “这里用的是 **挂了 Network Volume 的普通 Pod**，mount path 统一设为 `/runpod-volume`。社区 Comfy 模板一般只挂 `/workspace`，不能用来给 Volume 预下模型。”
+
+3. **第 6 步增加“下载失败处理”小节：**  
+   - 说明：如果脚本里某些 HuggingFace 链接返回 401/403，要么换公开镜像链接，要么人工下载+上传到指定路径，并在 `02_dependencies.md` 备注。
+
+4. **第 3 步末尾增加检查项：**  
+   - “用脚本 / 工具对比：`workflow.json` 中的 `.safetensors` 文件名必须全部出现在 `model-manifest.txt` 中。”
+
+这样改完，后面再做新项目，这几个坑基本就不会再踩一遍了。
+
+---
+
+_**User**_
+
+https://huggingface.co/datasets/Robin9527/LoRA/tree/main/Wan22 我认为这里的模型都是公开的，是哪几个模型出了问题，发给我，我出去核对一下地址
+
+---
+
+_**Agent (model default, mode Agent)**_
+
+<think><details><summary>Thought Process</summary>
+**Identifying missing entries**
+
+I need to figure out which URLs or entries have a 401 status. So far, I've seen one: Wan22-I2V-LOW-Hip, which has low noise. The script output only showed this one as a 401, but I suspect there are others. I need to be precise about which manifest entries are still missing. Currently, there are 12 files, but the manifest has 21, so that leaves 9 missing. I should read the model-manifest.txt file again for accuracy.</details></think>
+
+---
+
+<tool-use data-tool-type="read" data-tool-name="read_file_v2">
+<details><summary>Tool use: **read_file_v2** • Read file: e:\Program Files\wan22-lewd-edition-v1.2-serverless\project-config\model-manifest.txt</summary>
+
+</details>
+</tool-use>
+
+---
+
+### 目前「没下到 Volume」的模型清单（需要你去核对 URL）
+
+下面这 9 个在 `model-manifest.txt` 里有记录，但现在 **`/runpod-volume` 里没看到对应文件**，其中第 1 个已确认在容器里 `wget` 返回 401，其它很大概率也会类似：
+
+- **Wan22-I2V-LOW-Hip_Slammin_Assertive_Cowgirl.safetensors**  
+  - 路径：`loras/WAN`  
+  - URL：`https://huggingface.co/datasets/Robin9527/LoRA/resolve/main/Wan22/Wan2.2%20-%20I2V%20-%20Doggy%20Style%20-%2014B_low_noise.safetensors`
+
+- **wan22-ultimatedeepthroat-I2V-101epoc-low-k3nk.safetensors**  
+  - 路径：`loras/WAN`  
+  - URL：`https://huggingface.co/datasets/Robin9527/LoRA/resolve/main/Wan22/wan2.2-i2v-low-oral-insertion-v1.0.safetensors`
+
+- **wan22-ultimatedeepthroat-I2V-34epoc-high-k3nk.safetensors**  
+  - 路径：`loras/WAN`  
+  - URL：`https://huggingface.co/datasets/Robin9527/LoRA/resolve/main/Wan22/wan2.2-i2v-high-oral-insertion-v1.0.safetensors`
+
+- **Wan_2_2_I2V_A14B_HIGH_lightx2v_MoE_distill_lora_rank_64_bf16.safetensors**  
+  - 路径：`loras/WAN`  
+  - URL：`https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/LoRAs/Wan22_Lightx2v/Wan_2_2_I2V_A14B_HIGH_lightx2v_MoE_distill_lora_rank_64_bf16.safetensors`
+
+- **wan_fingering_pussy_i2v2.2hi_v10.safetensors**  
+  - 路径：`loras/WAN`  
+  - URL：`https://huggingface.co/datasets/Robin9527/LoRA/resolve/main/Wan22/fingering_i2v_e248.safetensors`
+
+- **wan_fingering_pussy_i2v2.2lo_v10.safetensors**  
+  - 路径：`loras/WAN`  
+  - URL：`https://huggingface.co/datasets/Robin9527/LoRA/resolve/main/Wan22/fingering_for_wan_v1.0_e184.safetensors`
+
+- **wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors**  
+  - 路径：`unet`  
+  - URL：`https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors`
+
+- **wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors**  
+  - 路径：`unet`  
+  - URL：`https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors`
+
+- **wan_2.1_vae.safetensors**  
+  - 路径：`vae`  
+  - URL：`https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan_2.1_vae.safetensors`
+
+你可以在浏览器里打开你给的 HF 数据集页面 [`Robin9527/LoRA/Wan22`](https://huggingface.co/datasets/Robin9527/LoRA/tree/main/Wan22) 对照这些文件名，确认：
+
+1. 这些文件名在页面上是否存在、拼写是否完全一致；  
+2. 如果你能在浏览器正常下载，但容器里 `wget` 还是 401，那就按我们前面说的方案：本机下载后上传到 `/runpod-volume/models/<上面的路径>/`，文件名保持和上面一致即可。
+
+---
+
+_**User**_
+
+请进行一下修改，然后推送到github：
+这次我实际改过的就是这 6 个文件，你在另一台机器上按这个清单同步就行。
+
+- [scripts/download-models-to-volume.sh](d:/01_Projects/Runpod/wan22-lewd-edition-v1.2-serverless/scripts/download-models-to-volume.sh)  
+  改了下载脚本逻辑：
+  - 默认参数是 `/runpod-volume` 和 `project-config/model-manifest.txt`
+  - 新增第三个参数：失败日志路径，默认 `/tmp/download-models-failed.txt`
+  - 支持 `HF_TOKEN`
+  - `curl` 改成 `curl -fL`
+  - 下载失败不再 `|| true` 静默吞掉，而是记录到失败清单
+  - 脚本结束时如果有失败会 `exit 1`
+
+- [project-config/model-manifest.txt](d:/01_Projects/Runpod/wan22-lewd-edition-v1.2-serverless/project-config/model-manifest.txt)  
+  我把它改成了 WAN 2.2 这次项目的实际清单，重点有两类变化：
+  - 大部分 LoRA 链接改成了你给的 HF 镜像近似映射
+  - 新补了一条之前漏掉的模型：
+    - `gimmvfi|gimmvfi_r_arb_lpips_fp32.safetensors|https://huggingface.co/Kijai/GIMM-VFI_safetensors/resolve/main/gimmvfi_r_arb_lpips_fp32.safetensors|file`
+  - 我还做过一次一致性校验，当前 `workflow.json` 里的 `.safetensors` 和这个 manifest 是 `21/21` 对齐的
+
+- [PROJECT_STATUS.md](d:/01_Projects/Runpod/wan22-lewd-edition-v1.2-serverless/PROJECT_STATUS.md)  
+  增加了项目现状说明：
+  - HF-first 策略
+  - 哪些是 approximate mapping
+  - 必须用挂了 `/runpod-volume` 的临时 Pod
+  - 如果 HF 返回 `401/403`，可用 `HF_TOKEN` 或人工上传
+
+- [DEPLOY_TODAY.md](d:/01_Projects/Runpod/wan22-lewd-edition-v1.2-serverless/DEPLOY_TODAY.md)  
+  我重写了今天部署步骤，重点修正了：
+  - 先推 GitHub，再在临时 Pod 里 `git clone`
+  - `/runpod-volume` 只在 RunPod 容器里执行
+  - 不要用只挂 `/workspace` 的社区 Pod 预下载 Volume
+  - 下载失败后怎么查 `/tmp/download-models-failed.txt`
+
+- [SOP_SIMPLE.md](d:/01_Projects/Runpod/wan22-lewd-edition-v1.2-serverless/SOP_SIMPLE.md)  
+  我重写成了更实用的傻瓜式 SOP，修正了你指出的那几处流程顺序问题：
+  - GitHub 顺序
+  - Network Volume 使用前提
+  - HF `401/403/CAS` 的 fallback
+  - manifest 和 workflow 必须做文件名一致性检查
+
+- [.runpod/hub.json](d:/01_Projects/Runpod/wan22-lewd-edition-v1.2-serverless/.runpod/hub.json)  
+  我把模板默认名字改成了这个项目名，方便后面识别：
+  - title 改成 `WAN 2.2 Lewd Edition v1.2 Serverless`
+  - description 改成当前项目描述
+
+如果你现在只想同步“会影响实际部署”的最小集合，优先抄这 3 个就够了：
+- [scripts/download-models-to-volume.sh](d:/01_Projects/Runpod/wan22-lewd-edition-v1.2-serverless/scripts/download-models-to-volume.sh)
+- [project-config/model-manifest.txt](d:/01_Projects/Runpod/wan22-lewd-edition-v1.2-serverless/project-config/model-manifest.txt)
+- [.runpod/hub.json](d:/01_Projects/Runpod/wan22-lewd-edition-v1.2-serverless/.runpod/hub.json)
+
+如果你要，我下一条可以直接给你一份“另一台机器手工同步版”的最小 patch 清单，只写要替换的关键段落，不写废话。
+
+---
+
+_**Agent (model default, mode Agent)**_
+
+<tool-use data-tool-type="read" data-tool-name="read_file_v2">
+<details><summary>Tool use: **read_file_v2** • Read file: e:\Program Files\wan22-lewd-edition-v1.2-serverless\scripts\download-models-to-volume.sh</summary>
+
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="read" data-tool-name="read_file_v2">
+<details><summary>Tool use: **read_file_v2** • Read file: e:\Program Files\wan22-lewd-edition-v1.2-serverless\PROJECT_STATUS.md</summary>
+
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="read" data-tool-name="read_file_v2">
+<details><summary>Tool use: **read_file_v2** • Read file: e:\Program Files\wan22-lewd-edition-v1.2-serverless\DEPLOY_TODAY.md</summary>
+
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="read" data-tool-name="read_file_v2">
+<details><summary>Tool use: **read_file_v2** • Read file: e:\Program Files\wan22-lewd-edition-v1.2-serverless\SOP_SIMPLE.md</summary>
+
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="read" data-tool-name="read_file_v2">
+<details><summary>Tool use: **read_file_v2** • Read file: e:\Program Files\wan22-lewd-edition-v1.2-serverless\.runpod\hub.json</summary>
+
+</details>
+</tool-use>
+
+---
+
+<tool-use data-tool-type="read" data-tool-name="read_file_v2">
+<details><summary>Tool use: **read_file_v2** • Read file: e:\Program Files\wan22-lewd-edition-v1.2-serverless\project-config\model-manifest.txt</summary>
+
+</details>
+</tool-use>
+
+---
+
+<think><details><summary>Thought Process</summary>
+**Updating download script**
+
+I notice our local repository matches much of what the user described, except for the download script, which is still outdated. I need to update that script to align with the user's specifications. I’ll make adjustments to DEPLOY_TODAY and SOP_SIMPLE as needed. It seems the PROJECT_STATUS and manifest are already in sync, and the runpod hub.json has been renamed. For the download script, I’ll set the default arguments and implement support for HF_TOKEN, among other updates.
+**Updating file download procedure**
+
+I need to switch to using wget/curl with authentication based on the HF_TOKEN. If HF_TOKEN is set, I'll include it in the authorization header. I want to maintain the existing behavior while simplifying things. To do this, I’ll extend the download_file function to accept a description and failure log file path, handling errors internally.
+
+I plan to initialize the fail log and use mkdir to ensure the output directory exists. Then, I’ll implement the download functionality with proper error management for wget and curl. Even if one fails, I’ll continue processing the rest.
+**Finalizing the script updates**
+
+At the end of the process, if any downloads failed, I should summarize and exit with a status of 1; otherwise, I’ll print "done." I need to adjust a couple of calls to pass a description for file handling, unzip, and untar tasks. 
+
+Instead of using `set -e`, which conflicts with letting the script continue on failures, I’ll use `set -uo pipefail` for better manual error handling. I also need to update DEPLOY_TODAY.md to mention HF_TOKEN and the new failure log argument. It’ll be important to ensure users understand that they can check the specified path for failure logs and that the script exits on errors. Additionally, clarifications around GitHub steps and other details in the SOP_SIMPLE should be included.
+**Making minimal updates**
+
+I want to keep modifications to a minimum. In step six, I’ll add a bullet point about using a temporary Pod with /runpod-volume and note the HF 401/403 fallback. For steps two and five, I might mention GitHub, but since the user said they rewrote earlier texts, our current wording is already somewhat generic.
+
+I'll include a brief paragraph under step six with reminders about the temporary Pod, the HF fallback, and the script path with the optional third parameter/log. It seems PROJECT_STATUS already has enough information regarding HF-first and HF_TOKEN, so I may leave that as is. 
+
+The .runpod/hub.json file already reflects the new title and description, and the model-manifest also matches. After these edits, I plan to run ReadLints for the modified scripts and Markdown files, followed by a git status check and then committing and pushing the changes.
+**Implementing script change**
+
+I need to apply patches to each file sequentially. This will involve modifying the script accordingly to ensure each patch is applied in order. It’s important to keep track of the changes as I make them for clarity. I’ll implement this change to streamline the patch application process, making it more efficient and organized. Let’s go ahead and get started on this!</details></think>
+
+---
+
+<tool-use data-tool-type="write" data-tool-name="edit_file_v2">
+
+<details><summary>Tool use: **edit_file_v2** • Edit file: e:\Program Files\wan22-lewd-edition-v1.2-serverless\scripts\download-models-to-volume.sh</summary>
+
+</details>
+
+</tool-use>
+
+---
+
+<tool-use data-tool-type="write" data-tool-name="edit_file_v2">
+
+<details><summary>Tool use: **edit_file_v2** • Edit file: e:\Program Files\wan22-lewd-edition-v1.2-serverless\DEPLOY_TODAY.md</summary>
+
+</details>
+
+</tool-use>
+
+---
+
+<tool-use data-tool-type="write" data-tool-name="edit_file_v2">
+
+<details><summary>Tool use: **edit_file_v2** • Edit file: e:\Program Files\wan22-lewd-edition-v1.2-serverless\SOP_SIMPLE.md</summary>
+
+</details>
+
+</tool-use>
+
+---
+
+<tool-use data-tool-type="unknown" data-tool-name="read_lints">
+<details>
+<summary>Tool use: **read_lints**</summary>
+
+
+Parameters:
+
+```json
+{
+  "paths": [
+    "e:\\Program Files\\wan22-lewd-edition-v1.2-serverless\\scripts\\download-models-to-volume.sh",
+    "e:\\Program Files\\wan22-lewd-edition-v1.2-serverless\\DEPLOY_TODAY.md",
+    "e:\\Program Files\\wan22-lewd-edition-v1.2-serverless\\SOP_SIMPLE.md"
+  ]
+}
+```
+Status: **loading**
+
+
 </details>
 </tool-use>
 

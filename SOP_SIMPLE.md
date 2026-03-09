@@ -173,13 +173,21 @@
 
 1. 在 RunPod 创建 Network Volume
 2. 保证 Region 一致
-3. 用临时 Pod 挂载这个 Volume
-4. 运行模型下载脚本
+3. 用临时 Pod 挂载这个 Volume（挂载路径统一用 `/runpod-volume`）
+4. 在这个临时 Pod 里 `git clone` 项目代码
+5. 运行模型下载脚本
 
 命令示例：
 
 ```bash
 bash scripts/download-models-to-volume.sh /runpod-volume project-config/model-manifest.txt
+```
+
+如果你有 Hugging Face 的 `HF_TOKEN`，或者想单独保存失败清单，也可以这样：
+
+```bash
+HF_TOKEN=<your_hf_token_optional> \
+bash scripts/download-models-to-volume.sh /runpod-volume project-config/model-manifest.txt /tmp/download-models-failed.txt
 ```
 
 下载完后检查：
@@ -189,6 +197,11 @@ bash scripts/download-models-to-volume.sh /runpod-volume project-config/model-ma
 - 工作流引用名对不对
 
 如果模型名和工作流里的名字不一致，后面一定报错。
+
+另外两条经验：
+
+- 如果 `download-models-to-volume.sh` 脚本报错退出，先看 `/tmp/download-models-failed.txt` 里是哪些链接失败，再决定是换链接、加 `HF_TOKEN`，还是手动下载上传到 `/runpod-volume/models/...`。
+- 不要在只挂了 `/workspace` 而没有挂 Network Volume 的社区 Pod 里跑这个脚本，那样下的模型后面在 Serverless 里用不到。
 
 ---
 
